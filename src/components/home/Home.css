@@ -1,0 +1,632 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --- Hero Section --- */
+.hero {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  height: 762px;
+  margin: 0 auto;
+  overflow: visible;
+  background-color: #111;
+  /* Fallback dark background */
+}
+
+/* 1. Base dark background overlay */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1440px;
+  height: 100%;
+  background-color: #111;
+  z-index: 1;
+}
+
+
+/* 2. Shapes layer */
+.hero-shapes {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1440px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.shape {
+  position: absolute;
+}
+
+/* Shape positions  */
+.green-shape {
+  width: 260px;
+  height: 172px;
+  top: 0px;
+  left: 124px;
+  opacity: 1;
+}
+
+.purple-shape {
+  width: 536px;
+  height: 123px;
+  top: 337px;
+  left: 452px;
+  opacity: 1;
+}
+
+.blue-shape {
+  width: 258px;
+  height: 307px;
+  top: 20px;
+  right: 0;
+  opacity: 1;
+}
+
+.red-shape {
+  width: 123px;
+  height: 231px;
+  top: 561px;
+  left: 124px;
+  opacity: 1;
+}
+
+.yellow-shape {
+  width: 701px;
+  height: 123px;
+  top: 669px;
+  left: 671px;
+  opacity: 1;
+}
+
+/* 3. Image layer providing lightness */
+.hero-img-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1440px;
+  height: 762px;
+  z-index: 3;
+  mix-blend-mode: luminosity;
+  opacity: 1;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 4. Content layer */
+.hero-content {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1440px;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.logo {
+  position: absolute;
+  width: 332px;
+  height: 89px;
+  top: 40px;
+  left: 554px;
+  transform: rotate(0deg);
+  opacity: 1;
+}
+
+.hero-text {
+  position: absolute;
+  top: 337px;
+  left: 452px;
+  width: 536px;
+  height: 123px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-family: 'Greycliff CF', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 100%;
+  letter-spacing: -0.01em;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Intro Section --- */
+.intro {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  height: 480px;
+  margin: 0 auto;
+  background-color: #FFFFFF;
+}
+
+.intro-title {
+  position: absolute;
+  width: 416px;
+  height: 288px;
+  top: 104px;
+  left: 48px;
+  margin: 0;
+  font-family: 'Brown', sans-serif;
+  font-weight: 700;
+  font-size: 128px;
+  line-height: 96px;
+  letter-spacing: -0.05em;
+  color: #6A5F70;
+}
+
+.intro-subtitle {
+  position: absolute;
+  width: 182px;
+  height: 60px;
+  top: 323px;
+  left: 289px;
+  margin: 0;
+  font-family: 'Gestura Text TRIAL', serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 30px;
+  color: #F8713F;
+}
+
+.intro-paragraph {
+  position: absolute;
+  width: 543px;
+  height: 144px;
+  top: 96px;
+  left: 846px;
+  margin: 0;
+  font-family: 'Gestura Text TRIAL', serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 36px;
+  color: #59545C;
+}
+
+.intro-button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 258px;
+  height: 63px;
+  top: 280px;
+  left: 846px;
+  border: none;
+  border-radius: 1000px;
+  padding: 14px 24px;
+  gap: 8px;
+  background: #9F48EB;
+  font-family: 'Brown', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 35px;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+/* --- About Section (Section 3) --- */
+.about {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  height: 746px;
+  margin: 32px auto 0 auto;
+  background-color: #4E027C;
+  z-index: 2;
+}
+
+.about-badge {
+  position: absolute;
+  width: 148px;
+  height: 30px;
+  top: 104px;
+  left: 162px;
+  margin: 0;
+  font-family: 'Gestura Text TRIAL', serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 30px;
+  color: #D3A5FD;
+}
+
+.about-heading {
+  position: absolute;
+  width: 777px;
+  height: 112px;
+  top: 150px;
+  left: 162px;
+  margin: 0;
+  font-family: 'Brown', sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -0.05em;
+  color: #FFFFFF;
+}
+
+.about-paragraph {
+  position: absolute;
+  width: 888px;
+  height: 108px;
+  top: 286px;
+  left: 162px;
+  margin: 0;
+  font-family: 'Gestura Text TRIAL', serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 36px;
+  color: #FFFFFF;
+}
+
+.about-paragraph strong {
+  font-family: 'Gestura Text TRIAL', serif;
+  font-weight: 700;
+}
+
+/* --- Section 4 --- */
+.section-4 {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  height: 688px;
+}
+
+.sec4-img {
+  position: absolute;
+  width: 1440px;
+  height: 960px;
+  top: -272px;
+  left: 0;
+  z-index: 1;
+  object-fit: cover;
+}
+
+.sec4-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+.about-line {
+  position: absolute;
+  width: 1344px;
+  top: -272px;
+  left: 48px;
+  opacity: 0.7;
+  border-top: 0.5px dashed #FFFFFF;
+  /* Fallback rendering if shape requires strict border */
+}
+
+.about-subheading {
+  position: absolute;
+  width: 800px;
+  height: 84px;
+  top: -208px;
+  left: 162px;
+  margin: 0;
+  font-family: 'Greycliff CF', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.about-pills {
+  position: absolute;
+  top: -100px;
+  left: 162px;
+  display: flex;
+  gap: 12px;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 1000px;
+  padding: 8px 16px;
+  border: 2px solid #D3A5FD;
+  font-family: 'Brown', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 28px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.sec4-link {
+  position: absolute;
+  width: 432px;
+  height: 64px;
+  top: 586px;
+  left: 960px;
+  font-family: 'Gestura Text TRIAL', serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.sec4-link strong {
+  font-family: 'Gestura Text TRIAL', serif;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-underline-offset: 25%;
+  text-decoration-thickness: 10%;
+  text-decoration-skip-ink: auto;
+}
+
+/* --- Section 5 --- */
+.section-5 {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 156px 0 100px 0;
+  background-color: #FFFFFF;
+  overflow: hidden;
+}
+
+.sec5-heading {
+  width: 1002px;
+  margin: 0 0 0 48px;
+  font-family: 'Brown', sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -0.05em;
+  color: #302B33;
+}
+
+.sec5-line {
+  width: 1344px;
+  margin: 96px 0 0 48px;
+  border-top: 0.5px solid rgba(5, 6, 7, 0.16);
+  opacity: 1;
+}
+
+.sec5-subheading {
+  width: 774px;
+  margin: 56px 0 0 48px;
+  font-family: 'Gestura Text TRIAL', serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+  color: #59545C;
+}
+
+.sec5-slider {
+  margin-top: 73px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.sec5-marquee {
+  display: flex;
+  gap: 32px;
+  margin-left: -115px;
+  width: max-content;
+}
+
+.sec5-marquee.scroll {
+  animation: scrollLeft 20s linear infinite;
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    /* (318px width + 32px gap) * 5 images = 1750px */
+    transform: translateX(-1750px);
+  }
+}
+
+.sec5-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 318px;
+}
+
+.sec5-img {
+  width: 318px;
+  height: 318px;
+  object-fit: contain;
+}
+
+.sec5-label {
+  margin-top: 24px;
+  font-family: 'Gestura Text TRIAL', serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+  color: #050607;
+  text-align: center;
+}
+
+/* --- Section 6 --- */
+.section-6 {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  height: 1040px;
+  /* adjusted height slightly to fit new padding */
+  margin: 0 auto;
+  background-color: #050607;
+  overflow: hidden;
+  padding-top: 104px;
+  /* Added padding to push the title down */
+}
+
+.sec6-top {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sec6-header {
+  width: 1344px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Centered visually with the text block */
+}
+
+.sec6-title-group {
+  width: 639px;
+}
+
+.sec6-title {
+  margin: 0;
+  font-family: 'Greycliff CF', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.sec6-paragraph-1 {
+  margin: 34px 0 0 0;
+  width: 639px;
+  font-family: 'Gestura Text TRIAL', serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+  color: #FFFFFF;
+}
+
+.sec6-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 258px;
+  height: 63px;
+  border-radius: 1000px;
+  border: none;
+  background: #9F48EB;
+  font-family: 'Brown', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 35px;
+  color: #FFFFFF;
+  cursor: pointer;
+  padding: 14px 24px;
+}
+
+.sec6-line {
+  margin: 80px auto;
+  width: 1344px;
+  opacity: 0.7;
+  display: block;
+}
+
+.sec6-paragraph-2 {
+  margin: 0 0 0 48px;
+  width: 537px;
+  font-family: 'Gestura Text TRIAL', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 24px;
+  line-height: 32px;
+  color: #FFFFFF;
+}
+
+.sec6-accordion {
+  display: flex;
+  width: 100%;
+  /* fit full width */
+  max-width: 1440px;
+  height: 480px;
+  /* matching Figma height */
+  margin: 80px auto 0 auto;
+  overflow: hidden;
+}
+
+.sec6-panel {
+  height: 480px;
+  transition: width 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.sec6-panel.default {
+  width: 33.333%;
+  /* equal widths by default, 480px */
+}
+
+.sec6-panel.active {
+  width: 50%;
+  /* expands when active */
+}
+
+.sec6-panel.inactive {
+  width: 25%;
+  /* shrinks when another is active */
+}
+
+.sec6-panel-1 {
+  background: #72BBFE;
+}
+
+.sec6-panel-2 {
+  background: #F8713F;
+}
+
+.sec6-panel-3 {
+  background: #66D68C;
+}
+
+.sec6-black-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #050607;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #FFFFFF;
+  font-family: 'Greycliff CF', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 100%;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
