@@ -1,8 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './Home.css';
 
 function Home() {
   const [activeFrame, setActiveFrame] = useState(0);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const handleResize = () => {
+      let calcScale = window.innerWidth / 1440;
+      if (window.innerWidth <= 768) {
+        calcScale = 1; // Handled by native CSS flexbox stacking for mobile
+      }
+      setScale(Math.min(1, calcScale));
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const section5Images = [
     { src: '/images/sec5img1.png', label: 'Education' },
@@ -13,19 +27,19 @@ function Home() {
   ];
 
   return (
-    <main>
-      <section className="hero">
+    <main style={{ overflowX: 'hidden' }}>
+      <section className="hero" style={{ zoom: scale }}>
 
         {/* 1. Base dark background overlay */}
         <div className="hero-overlay"></div>
 
-        {/* 2. Shapes layer providing color */}
-        <div className="hero-shapes">
-          <img src="/shapes/greenrectangle.svg" alt="" className="shape green-shape" />
-          <img src="/shapes/purplerectangle.svg" alt="" className="shape purple-shape" />
-          <img src="/shapes/bluerectangle.svg" alt="" className="shape blue-shape" />
-          <img src="/shapes/redrectangle.svg" alt="" className="shape red-shape" />
-          <img src="/shapes/yellowrectangle.svg" alt="" className="shape yellow-shape" />
+        {/* 2. icons layer providing color */}
+        <div className="hero-icons">
+          <img src="/icons/greenrectangle.svg" alt="" className="shape green-shape" />
+          <img src="/icons/purplerectangle.svg" alt="" className="shape purple-shape" />
+          <img src="/icons/bluerectangle.svg" alt="" className="shape blue-shape" />
+          <img src="/icons/redrectangle.svg" alt="" className="shape red-shape" />
+          <img src="/icons/yellowrectangle.svg" alt="" className="shape yellow-shape" />
         </div>
 
         {/* 3. Image layer providing lightness with mix-blend-mode */}
@@ -41,7 +55,7 @@ function Home() {
 
       </section>
 
-      <section className="intro">
+      <section className="intro" style={{ zoom: scale }}>
 
         <h2 className="intro-title">
           Histru<br />mental<br />.org
@@ -60,25 +74,26 @@ function Home() {
         </button>
 
       </section>
-      <section className="about">
+      <section className="about" style={{ zoom: scale }}>
         <p className="about-badge">Who we are</p>
 
         <h2 className="about-heading">
           We exist to help the boy child grow into a socially responsible man.
         </h2>
 
+
         <p className="about-paragraph">
           Through programs and activities, Histrumental.org channels funding from active campaigns, donations, and live events directly into creating awareness for the role the boy child plays towards a <strong>progressive society</strong>.
         </p>
       </section>
 
-      <section className="section-4">
+      <section className="section-4" style={{ zoom: scale }}>
         {/* Background Image placed perfectly to slide UNDER the purple background */}
         <img className="sec4-img" src="/images/section4img.png" alt="Children outdoors" />
 
         {/* Content Container positioned above everything */}
         <div className="sec4-content">
-          <img src="/shapes/line1.svg" className="about-line" alt="separator" />
+          <img src="/icons/line1.svg" className="about-line" alt="separator" />
 
           <h3 className="about-subheading">
             We define that through the lens of transformative interactions in areas like:
@@ -91,7 +106,7 @@ function Home() {
             <span className="pill">Economic growth</span>
           </div>
 
-          <a className="sec4-link" href="#">
+          <a className="sec4-link" href="/">
             To donate today, send us a message at <strong>histrumental.org</strong>
           </a>
         </div>
@@ -102,7 +117,7 @@ function Home() {
           Our mission is to provide people living in developing countries with safe and hot water in a portable, environmentally friendly way
         </h2>
 
-        <img src="/shapes/line2.svg" className="sec5-line" alt="separator" />
+        <img src="/icons/line2.svg" className="sec5-line" alt="separator" />
 
         <p className="sec5-subheading">
           We consider ourselves the next generation non-profit. Our mission is to provide people living in developing countries.
@@ -138,7 +153,7 @@ function Home() {
             <button className="sec6-btn">Become a volunteer</button>
           </div>
 
-          <img src="/shapes/line3.svg" className="sec6-line" alt="separator" />
+          <img src="/icons/line3.svg" className="sec6-line" alt="separator" />
 
           <p className="sec6-paragraph-2">
             Raha Foundation is now Histrumental.org.<br />
@@ -170,6 +185,12 @@ function Home() {
             <div className="sec6-black-circle">
               Histrumental.org
             </div>
+          </div>
+        </div>
+        <div className="sec6-footer">
+          <p className="sec6-footer-copy">© Copyright 2026 Histrumental.org</p>
+          <div className="sec6-footer-social">
+            <img src="/icons/socials.svg" alt="Social Icons" />
           </div>
         </div>
       </section>
