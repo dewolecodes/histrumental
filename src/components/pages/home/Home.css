@@ -82,10 +82,12 @@ body {
 }
 
 .yellow-shape {
-  width: 701px;
-  height: 123px;
-  top: 669px;
-  left: 671px;
+  /* controllable via CSS variables on the element or parent:
+     --yellow-width, --yellow-height, --yellow-top, --yellow-left */
+  width: var(--yellow-width, 701px);
+  height: var(--yellow-height, 123px);
+  top: var(--yellow-top, 669px);
+  left: var(--yellow-left, 671px);
   opacity: 1;
 }
 
@@ -934,7 +936,7 @@ body {
   }
 
   .logo {
-    width: 180px !important;
+    width: 200px !important;
     height: auto !important;
     top: 40px !important;
     left: 50% !important;
@@ -982,7 +984,7 @@ body {
   }
 
   .red-shape {
-    width: 70px !important;
+    width: 65px !important;
     height: auto !important;
     top: auto !important;
     bottom: -15px !important;
@@ -990,12 +992,17 @@ body {
   }
 
   .yellow-shape {
-    width: 268px !important;
-    height: 61px !important;
+    /* mobile: allow overrides via --yellow-mobile-* variables
+       fall back to the main variables or sensible defaults */
+    width: var(--yellow-mobile-width, var(--yellow-width, 310px)) !important;
+    height: var(--yellow-mobile-height, var(--yellow-height, auto)) !important;
     top: auto !important;
-    bottom: -15px !important;
-    left: auto !important;
-    right: -20px !important;
+    bottom: var(--yellow-mobile-bottom, -15px) !important;
+    left: var(--yellow-left-mobile, 65%) !important;
+    right: auto !important;
+    transform: translateX(var(--yellow-mobile-translateX, -50%)) !important;
+    border-radius: var(--yellow-border-radius, 0) !important;
+    box-shadow: var(--yellow-box-shadow, none) !important;
   }
 
   /* Section 2 */
